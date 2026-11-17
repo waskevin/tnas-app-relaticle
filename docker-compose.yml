@@ -1,9 +1,6 @@
 services:
   relaticle:
-    image: 
-manukminasyan/relaticle
-:
-b303d72
+    image: manukminasyan/relaticle:b303d72
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
