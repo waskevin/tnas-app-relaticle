@@ -1,6 +1,6 @@
 services:
   relaticle:
-    image: manukminasyan/relaticle:b303d72
+    image: aeromax/relaticle:a1156c3
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai

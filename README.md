@@ -7,7 +7,7 @@ TOS 应用仓库说明：Relaticle 的容器化部署与应用中心打包准备
 Relaticle 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://relaticle.com
-- Docker 镜像：manukminasyan/relaticle:b303d72
+- Docker 镜像：aeromax/relaticle:a1156c3
 - 项目仓库：https://github.com/waskevin/tnas-app-relaticle
 
 ## 双架构支持
@@ -22,7 +22,7 @@ Relaticle 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name relaticle --restart unless-stopped -e TZ=Asia/Shanghai manukminasyan/relaticle:b303d72
+docker run -d --name relaticle --restart unless-stopped -e TZ=Asia/Shanghai aeromax/relaticle:a1156c3
 ```
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。

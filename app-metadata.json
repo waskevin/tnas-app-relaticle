@@ -1,8 +1,8 @@
 {
   "name": "Relaticle",
   "source": "https://relaticle.com",
-  "docker_image": "manukminasyan/relaticle:b303d72",
-  "version": "b303d72",
+  "docker_image": "aeromax/relaticle:a1156c3",
+  "version": "a1156c3",
   "repository": "https://github.com/waskevin/tnas-app-relaticle",
   "architectures": [
     "linux/amd64",
