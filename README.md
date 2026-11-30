@@ -1,13 +1,13 @@
 # Relaticle for TerraMaster TOS
 
-TOS 应用仓库说明：Relaticle 的容器化部署与应用中心打包准备。
+Relaticle  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
 Relaticle 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://relaticle.com
-- Docker 镜像：aeromax/relaticle:a1156c3
+- Docker 镜像：manukminasyan/relaticle:b303d72
 - 项目仓库：https://github.com/waskevin/tnas-app-relaticle
 
 ## 双架构支持
@@ -17,15 +17,15 @@ Relaticle 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 b303d72，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像版本固定为 b303d72，不使用 latest。官方自托管配置需要 PostgreSQL、Redis 和应用容器；本包映射容器 8080 到 TOS 10188，并持久化应用、PostgreSQL 和 Redis 数据。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name relaticle --restart unless-stopped -e TZ=Asia/Shanghai aeromax/relaticle:a1156c3
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+首次启动后访问 `http://<NAS-IP>:10188`。示例 APP_KEY 和数据库密码仅用于预检，公网部署前必须替换。
 
 ## 配置与数据
 
@@ -39,7 +39,6 @@ docker run -d --name relaticle --restart unless-stopped -e TZ=Asia/Shanghai aero
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 Relaticle 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
