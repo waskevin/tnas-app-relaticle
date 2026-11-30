@@ -6,7 +6,7 @@ services:
       - "10188:8080"
     environment:
       TZ: Asia/Shanghai
-      APP_KEY: "base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+      APP_KEY: ${APP_KEY:?set_a_long_random_laravel_app_key}
       APP_ENV: local
       APP_DEBUG: "false"
       APP_URL: ${APP_URL:?set_app_url_with_nas_host}
