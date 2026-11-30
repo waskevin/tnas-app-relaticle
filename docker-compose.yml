@@ -1,6 +1,63 @@
 services:
   relaticle:
-    image: aeromax/relaticle:a1156c3
+    image: manukminasyan/relaticle:b303d72
     restart: unless-stopped
+    ports:
+      - "10188:8080"
     environment:
       TZ: Asia/Shanghai
+      APP_KEY: "base64:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:10188
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: relaticle
+      DB_USERNAME: relaticle
+      DB_PASSWORD: relaticle
+      CACHE_STORE: redis
+      SESSION_DRIVER: redis
+      QUEUE_CONNECTION: redis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      AUTORUN_LARAVEL_CONFIG_CACHE: "false"
+    volumes:
+      - relaticle_storage:/var/www/html/storage/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: relaticle
+      POSTGRES_PASSWORD: relaticle
+      POSTGRES_DB: relaticle
+    volumes:
+      - relaticle_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relaticle -d relaticle"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - relaticle_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  relaticle_storage:
+  relaticle_postgres:
+  relaticle_redis:
