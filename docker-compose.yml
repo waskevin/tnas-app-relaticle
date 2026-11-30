@@ -15,7 +15,7 @@ services:
       DB_PORT: "5432"
       DB_DATABASE: relaticle
       DB_USERNAME: relaticle
-      DB_PASSWORD: relaticle
+      DB_PASSWORD: ${DB_PASSWORD:?set_a_strong_database_password}
       CACHE_STORE: redis
       SESSION_DRIVER: redis
       QUEUE_CONNECTION: redis
@@ -35,7 +35,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: relaticle
-      POSTGRES_PASSWORD: relaticle
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set_a_strong_database_password}
       POSTGRES_DB: relaticle
     volumes:
       - relaticle_postgres:/var/lib/postgresql/data
